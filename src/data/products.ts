@@ -29,6 +29,7 @@ export interface Product {
   colors: {
     name: string;
     hex: string;
+    code?: string;
   }[];
   price: {
     basePrice: number;
@@ -107,8 +108,17 @@ const getProductImages = (slug: string, category: string): string[] => {
     "nerolac-satin-enamel": [
       "https://www.nerolac.com/sites/default/files/2022-10/Satin_Enamel.png"
     ],
+    "nerolac-wood-primer": [
+      "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcT59UlYFBg2r-ro09KF-p8c02fLKI5kQ6yz0gPbLJrVLCOb1CsHpPWvPat4r3JcQRwlvol_8kFC2mJANHKnY3ciZKFFVlgyEGycnJWVhlNjOsLSkM-65dfO0Q"
+    ],
+    "nerolac-cement-primer": [
+      "https://static1.industrybuying.com/products/adhesives-sealants-and-tape/surface-preparation/adhesive-activators-primers-debonders/ADH.ADH.24783348_1668137617962.webp"
+    ],
+    "nerolac-economy-primer": [
+      "https://www.builderchoice.in/wp-content/uploads/2022/04/310456.jpg"
+    ],
     "nerolac-zinc-yellow-primer": [
-      "https://www.nerolac.com/sites/default/files/2022-10/nerolac-alkali-primer.png"
+      "https://www.nerolac.com/sites/default/files/2022-10/Product-image_0.png"
     ],
     "nerolac-premium-primer-st": [
       "https://www.nerolac.com/sites/default/files/2022-10/premium-primer-sb-tin-3d-pack.png"
@@ -132,15 +142,6 @@ const getProductImages = (slug: string, category: string): string[] => {
       "https://www.nerolac.com/sites/default/files/2022-10/Red_Oxide_metal_Primer.png"
     ],
     "nerolac-alkali-primer": [
-      "https://www.nerolac.com/sites/default/files/2022-10/nerolac-alkali-primer.png"
-    ],
-    "nerolac-wood-primer": [
-      "https://www.nerolac.com/sites/default/files/2022-10/nerolac-alkali-primer.png"
-    ],
-    "nerolac-cement-primer": [
-      "https://www.nerolac.com/sites/default/files/2022-10/nerolac-alkali-primer.png"
-    ],
-    "nerolac-economy-primer": [
       "https://www.nerolac.com/sites/default/files/2022-10/nerolac-alkali-primer.png"
     ],
     "wall-putty-acrylic": [
@@ -177,7 +178,7 @@ const getProductImages = (slug: string, category: string): string[] => {
       "https://images-na.ssl-images-amazon.com/images/I/712BbDQqM8L._AC_SL1500_.jpg"
     ],
     "gypsum-po": [
-      "https://www.nerolac.com/sites/default/files/2022-10/nerolac-alkali-primer.png"
+      "https://5.imimg.com/data5/SELLER/Default/2021/3/JQ/YT/JB/58540806/gypsum-powder.jpg"
     ],
     "nerolac-perma-crystal-seal": [
       "https://www.nerolac.com/sites/default/files/2024-05/Nerolac-Waterproof-Crystal-Seal-Packshot-new%20%281%29.png"
@@ -241,12 +242,17 @@ const getProductImages = (slug: string, category: string): string[] => {
       "https://www.nerolac.com/sites/default/files/2024-12/NerolacWoodcoatWonderwoodGloria_TIN_3DPack_R1_Lo-Res_205x258_0.png"
     ],
     "nerolac-beauty-acrylic-distemper": [
-      "https://www.nerolac.com/sites/default/files/styles/product_image/public/2025-01/Beauty-Acrylic-Distemper-205x258.png"
+      "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRIisL_DRTbYpL6_gmSlcuDycOoKc5UkIq9GfuwvF9kabYlW5boD25NL02SDOiQJnIS-hfJ-ZYL5U755DporQ03mnADk1FoLMCt0ewcXp0fYvSY0GssQkm93w"
     ],
     "nerolac-acrylic-wall-putty": [
-      "https://www.nerolac.com/sites/default/files/styles/product_image/public/2025-01/Nerolac-Wall-Putty-205x258.png"
+      "https://m.media-amazon.com/images/I/31YdudeiBeL.jpg"
     ],
-
+    "snowcem": [
+      "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxITEhIQEhIVFhUQFRUXFRcVFRcSFRUVFxUWFhYVFRUYHyggGBolHRUXITEhJSkrLy4uFx8zODMtNygtLisBCgoKDg0OGxAQGi0mICUtLy0tLS0tKy0tLS0tKy0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLf/AABEIAOEA4QMBEQACEQEDEQH/xAAbAAACAwEBAQAAAAAAAAAAAAAAAwIEBQEGB//EAEkQAAIBAgMDBwgGCAUCBwAAAAECAAMRBBIhBTFBBhMiUWFxkTJSgZKhscHRByNCU3LSFBZUYqLC4fAVJDOCskPiNERjZIOjs//EABoBAQADAQEBAAAAAAAAAAAAAAABAgMEBQb/xAA5EQACAQIDAwoFBAIBBQAAAAAAAQIDEQQhQRIxUQUTFGFxgZGh0fAiMlKxwRUj4fFCYjMkNEOCkv/A20"
+    ],
+    "wonderwood-filodent": [
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0ypGJ2nWjzCbYAk9H5sLHbhkMEM25uB3M_TYJVkVCydQ3tDwTedVJ78A&s"
+    ],
   };
 
   // Return mapped images or default placeholder
@@ -298,7 +304,7 @@ const createProduct = (
     recoatTime: "4-6 hours minimum",
     finishType: "Smooth Matte",
     dilution: "30-40% with clean water",
-    warranty: "5-10 years",
+    warranty: "7 years",
   },
   applicationSteps: [
     {
@@ -324,10 +330,10 @@ const createProduct = (
     "Wide Color Range",
   ],
   colors: [
-    { name: "Pure White", hex: "#FFFFFF" },
-    { name: "Ivory White", hex: "#FFFFF0" },
-    { name: "Cream", hex: "#FFFDD0" },
-    { name: "Light Gray", hex: "#D3D3D3" },
+    { name: "Ultra White", code: "2986", hex: "#FFFFFF" },
+    { name: "Pearl White", code: "2990", hex: "#F3F4F6" },
+    { name: "Ivory", code: "2705", hex: "#FFFDD0" },
+    { name: "Off White", code: "2699", hex: "#FAF0E6" },
   ],
   price: {
     basePrice,

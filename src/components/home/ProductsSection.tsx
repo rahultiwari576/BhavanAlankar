@@ -47,13 +47,7 @@ const ProductsSection = () => {
       features: ["Strong Adhesion", "Moisture Block", "Alkali Resistant"],
       category: "Primers",
     },
-    {
-      icon: Sparkles,
-      title: "Designer Finishes",
-      description: "Creative textures and finishes for unique wall designs and decorative applications.",
-      features: ["Textured Finish", "Decorative", "Customizable"],
-      category: "Designer Finishes",
-    },
+
   ];
 
   const colorGradients = [
@@ -71,7 +65,7 @@ const ProductsSection = () => {
     <section className="section-spacing bg-background relative overflow-hidden">
       {/* Colorful background accent */}
       <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-blue-400 via-purple-400 to-pink-400"></div>
-      
+
       <div className="container-custom">
         <div className="text-center mb-16 animate-fade-in-up">
           <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-3 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>

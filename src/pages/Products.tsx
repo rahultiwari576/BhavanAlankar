@@ -276,9 +276,9 @@ const Products = () => {
           {shouldShowSection("enamel") && renderSection("enamel", "Enamel NSE & PU Enamel", groupedProducts.enamel)}
           {shouldShowSection("tools-accessories") && renderSection("tools-accessories", "Tools and Accessories", groupedProducts["tools-accessories"])}
           {shouldShowSection("other-products") && renderSection("other-products", "Other Products", groupedProducts["other-products"])}
-          {shouldShowSection("ancillary") && renderSection("ancillary", "Paint Ancillary", groupedProducts.ancillary)}
+          {/* {shouldShowSection("ancillary") && renderSection("ancillary", "Paint Ancillary", groupedProducts.ancillary)} */}
           {shouldShowSection("ancillary-primers") && renderSection("ancillary-primers", "Primers", filterAncillaryProducts(groupedProducts.ancillary, "primers"))}
-          {shouldShowSection("ancillary-brushes") && renderSection("ancillary-brushes", "Brushes", filterAncillaryProducts(groupedProducts.ancillary, "brushes"))}
+          {/* {shouldShowSection("ancillary-brushes") && renderSection("ancillary-brushes", "Brushes", filterAncillaryProducts(groupedProducts.ancillary, "brushes"))} */}
           {shouldShowSection("waterproofing") && renderSection("waterproofing", "Waterproofing Solutions", groupedProducts.waterproofing)}
 
           {/* Commented out sections - hidden when category filter is active */}

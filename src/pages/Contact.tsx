@@ -123,7 +123,8 @@ const Contact = () => {
                             76678 25974
                           </a>
                           <p className="text-sm text-muted-foreground mt-1">
-                            Monday - Sunday ( we are open all 7 days) : 9:00 AM - 7:00 PM
+                            Monday to Saturday: 9.00 AM to 7.45 PM. <br></br>
+Sunday 9.00 AM 2.30 PM.
                           </p>
                         </div>
                       </div>
@@ -180,8 +181,8 @@ const Contact = () => {
                         <div>
                           <h3 className="font-semibold text-foreground mb-2">Business Hours</h3>
                           <div className="text-muted-foreground space-y-1">
-                            <p>Monday - Saturday: 9:00 AM - 6:00 PM</p>
-                            <p>Sunday: Closed</p>
+                            <p>Monday to Saturday: 9.00 AM to 7.45 PM.</p>
+                            <p>Sunday : 9.00 AM 2.30 PM.</p>
                           </div>
                         </div>
                       </div>
