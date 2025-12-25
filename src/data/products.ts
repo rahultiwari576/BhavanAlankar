@@ -304,7 +304,7 @@ const createProduct = (
     recoatTime: "4-6 hours minimum",
     finishType: "Smooth Matte",
     dilution: "30-40% with clean water",
-    warranty: "5-10 years",
+    warranty: "7 years",
   },
   applicationSteps: [
     {
