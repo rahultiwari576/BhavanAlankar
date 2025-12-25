@@ -195,27 +195,22 @@ const Navbar = () => {
                     </div>
                   </div>
 
-                  {/* Paint Ancillary */}
+                  {/* Primers */}
                   <div className="relative group/sub">
                     <div className="px-3 py-2 text-sm font-semibold text-foreground flex items-center justify-between cursor-pointer hover:bg-accent rounded-sm transition-colors">
-                      Paint Ancillary
+                      Primers
                       <ChevronDown className="h-4 w-4 rotate-[-90deg] transition-transform duration-200" />
                     </div>
                     <div className="absolute left-full top-0 ml-1 w-64 bg-popover border border-border rounded-md shadow-lg p-2 transition-all duration-200 opacity-0 invisible group-hover/sub:opacity-100 group-hover/sub:visible">
-                      {/* Primers */}
-                      <Link
-                        to="/products?category=ancillary&subcategory=primers"
-                        className="block px-3 py-2 text-sm hover:bg-accent rounded-sm transition-colors"
-                      >
-                        Primers
-                      </Link>
-                      {/* Brushes */}
-                      <Link
-                        to="/products?category=ancillary&subcategory=brushes"
-                        className="block px-3 py-2 text-sm hover:bg-accent rounded-sm transition-colors"
-                      >
-                        Brushes
-                      </Link>
+                      {productCategories.primers.map((item, idx) => (
+                        <Link
+                          key={idx}
+                          to={`/products?category=ancillary&subcategory=primers&filter=${encodeURIComponent(item)}`}
+                          className="block px-3 py-1.5 text-sm hover:bg-accent rounded-sm transition-colors"
+                        >
+                          {item}
+                        </Link>
+                      ))}
                     </div>
                   </div>
 

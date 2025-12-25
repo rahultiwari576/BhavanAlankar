@@ -6,6 +6,7 @@ import { Check } from "lucide-react";
 interface Color {
   name: string;
   hex: string;
+  code?: string;
 }
 
 interface ColorSelectorProps {
@@ -52,7 +53,7 @@ const ColorSelector = ({ colors }: ColorSelectorProps) => {
         <div className="p-4 rounded-lg border border-border bg-muted/30">
           <div className="flex items-center justify-between mb-2">
             <span className="text-sm text-muted-foreground">Selected Color</span>
-            <span className="text-xs font-mono text-muted-foreground">{selectedColor.hex}</span>
+            {selectedColor.code && <span className="text-xs font-mono text-muted-foreground">{selectedColor.code}</span>}
           </div>
           <div className="flex items-center space-x-3">
             <div

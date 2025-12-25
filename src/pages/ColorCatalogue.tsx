@@ -2,281 +2,296 @@ import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Card, CardContent } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
-import { Search, ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Search, Paintbrush, ArrowRight, X } from "lucide-react";
+import { nerolacColors, NerolacColor } from "@/data/nerolacColors";
+import { cn } from "@/lib/utils";
 
-// Color categories from nerolac.com - matching their official colour catalogue
-// Based on: https://www.nerolac.com/colour-catalogue
-const colorCategories = {
-  "Red": [
-    { name: "Amazon Blaze", hex: "#FF4500", code: "4990" },
-    { name: "Crimson Red", hex: "#DC143C", code: "R-001" },
-    { name: "Cherry Red", hex: "#DE3163", code: "R-002" },
-    { name: "Brick Red", hex: "#CB4154", code: "R-003" },
-    { name: "Scarlet", hex: "#FF2400", code: "R-004" },
-    { name: "Burgundy", hex: "#800020", code: "R-005" },
-    { name: "Maroon", hex: "#800000", code: "R-006" },
-    { name: "Rose Red", hex: "#C21E56", code: "R-007" },
-  ],
-  "Orange": [
-    { name: "Sunset Orange", hex: "#FF7F50", code: "O-001" },
-    { name: "Tangerine", hex: "#FFA500", code: "O-002" },
-    { name: "Peach Orange", hex: "#FFCC99", code: "O-003" },
-    { name: "Coral", hex: "#FF7F50", code: "O-004" },
-    { name: "Apricot", hex: "#FBCEB1", code: "O-005" },
-  ],
-  "Yellow": [
-    { name: "Sunshine Yellow", hex: "#FFD700", code: "Y-001" },
-    { name: "Lemon Yellow", hex: "#FFFF00", code: "Y-002" },
-    { name: "Light Yellow", hex: "#FFFFE0", code: "Y-003" },
-    { name: "Golden Yellow", hex: "#FFD700", code: "Y-004" },
-    { name: "Butter Yellow", hex: "#FFF8DC", code: "Y-005" },
-  ],
-  "Green": [
-    { name: "Mint Green", hex: "#98FB98", code: "G-001" },
-    { name: "Sage Green", hex: "#9CAF88", code: "G-002" },
-    { name: "Forest Green", hex: "#228B22", code: "G-003" },
-    { name: "Olive Green", hex: "#808000", code: "G-004" },
-    { name: "Emerald Green", hex: "#50C878", code: "G-005" },
-    { name: "Lime Green", hex: "#32CD32", code: "G-006" },
-    { name: "Sea Green", hex: "#2E8B57", code: "G-007" },
-  ],
-  "Blue": [
-    { name: "Sky Blue", hex: "#87CEEB", code: "B-001" },
-    { name: "Navy Blue", hex: "#000080", code: "B-002" },
-    { name: "Royal Blue", hex: "#4169E1", code: "B-003" },
-    { name: "Powder Blue", hex: "#B0E0E6", code: "B-004" },
-    { name: "Steel Blue", hex: "#4682B4", code: "B-005" },
-    { name: "Turquoise", hex: "#40E0D0", code: "B-006" },
-    { name: "Alice Blue", hex: "#F0F8FF", code: "B-007" },
-  ],
-  "Violet": [
-    { name: "Lavender", hex: "#E6E6FA", code: "V-001" },
-    { name: "Purple", hex: "#800080", code: "V-002" },
-    { name: "Plum", hex: "#DDA0DD", code: "V-003" },
-    { name: "Violet", hex: "#8A2BE2", code: "V-004" },
-  ],
-  "Beige": [
-    { name: "Beige", hex: "#F5F5DC", code: "BE-001" },
-    { name: "Sand Beige", hex: "#F4A460", code: "BE-002" },
-    { name: "Warm Beige", hex: "#E6D5B8", code: "BE-003" },
-    { name: "Light Beige", hex: "#F5F5DC", code: "BE-004" },
-  ],
-  "Neutral": [
-    { name: "Light Gray", hex: "#D3D3D3", code: "N-001" },
-    { name: "Charcoal Gray", hex: "#36454F", code: "N-002" },
-    { name: "Slate Gray", hex: "#708090", code: "N-003" },
-    { name: "Warm Gray", hex: "#A9A9A9", code: "N-004" },
-  ],
-  "White": [
-    { name: "Pure White", hex: "#FFFFFF", code: "W-001" },
-    { name: "Ivory White", hex: "#FFFFF0", code: "W-002" },
-    { name: "Pearl White", hex: "#F8F8FF", code: "W-003" },
-    { name: "Off White", hex: "#FAF0E6", code: "W-004" },
-  ],
-  "Pink": [
-    { name: "Rose Pink", hex: "#FFB6C1", code: "P-001" },
-    { name: "Blush Pink", hex: "#FFB6C1", code: "P-002" },
-    { name: "Dusty Pink", hex: "#D8BFD8", code: "P-003" },
-    { name: "Salmon Pink", hex: "#FF91A4", code: "P-004" },
-  ],
-  "Purple": [
-    { name: "Lilac", hex: "#C8A2C8", code: "PU-001" },
-    { name: "Mauve", hex: "#E0B0FF", code: "PU-002" },
-    { name: "Orchid", hex: "#DA70D6", code: "PU-003" },
-  ],
-  "Lilac": [
-    { name: "Lilac", hex: "#C8A2C8", code: "L-001" },
-    { name: "Pale Lilac", hex: "#D8BFD8", code: "L-002" },
-    { name: "Lavender Lilac", hex: "#E6E6FA", code: "L-003" },
-  ],
-  "Peach": [
-    { name: "Peach", hex: "#FFDAB9", code: "PE-001" },
-    { name: "Light Peach", hex: "#FFE5B4", code: "PE-002" },
-    { name: "Coral Peach", hex: "#FFCC99", code: "PE-003" },
-  ],
-  "Cream": [
-    { name: "Cream", hex: "#FFFDD0", code: "C-001" },
-    { name: "Ivory Cream", hex: "#FFFFF0", code: "C-002" },
-    { name: "Warm Cream", hex: "#FFF8DC", code: "C-003" },
-  ],
-  "Grey": [
-    { name: "Light Grey", hex: "#D3D3D3", code: "GR-001" },
-    { name: "Medium Grey", hex: "#A9A9A9", code: "GR-002" },
-    { name: "Dark Grey", hex: "#696969", code: "GR-003" },
-    { name: "Charcoal Grey", hex: "#36454F", code: "GR-004" },
-  ],
-  "Gold": [
-    { name: "Gold", hex: "#FFD700", code: "GO-001" },
-    { name: "Golden Yellow", hex: "#FFD700", code: "GO-002" },
-    { name: "Antique Gold", hex: "#CD853F", code: "GO-003" },
-  ],
-  "Brown": [
-    { name: "Chocolate Brown", hex: "#7B3F00", code: "BR-001" },
-    { name: "Coffee Brown", hex: "#6F4E37", code: "BR-002" },
-    { name: "Tan Brown", hex: "#D2B48C", code: "BR-003" },
-    { name: "Terracotta", hex: "#CD853F", code: "BR-004" },
-  ],
+const CATEGORY_STYLES: Record<string, { color: string; label: string }> = {
+  "Whites": { color: "#FFFFFF", label: "Whites" },
+  "Reds & Pinks": { color: "#E62020", label: "Reds & Pinks" },
+  "Oranges": { color: "#FD5E53", label: "Oranges" },
+  "Yellows": { color: "#FFD700", label: "Yellows" },
+  "Greens": { color: "#4C9A2A", label: "Greens" },
+  "Blues": { color: "#0000FF", label: "Blues" },
+  "Violets": { color: "#800080", label: "Violets" },
+  "Browns & Beiges": { color: "#8B4513", label: "Browns" },
+  "Greys": { color: "#708090", label: "Greys" },
 };
 
 const ColorCatalogue = () => {
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("Red");
+  const initialCategory = Object.keys(nerolacColors)[0];
+  const [selectedCategory, setSelectedCategory] = useState(initialCategory);
+  const [visualizeColor, setVisualizeColor] = useState<NerolacColor | null>(null);
 
   // Get all colors from all categories for search
-  const allColors = Object.values(colorCategories).flat();
-  
+  const allColors = Object.values(nerolacColors).flat();
+
   // Filter colors based on search query
   const filteredColors = searchQuery
     ? allColors.filter(
-        (color: any) =>
-          color.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          (color.code && color.code.toLowerCase().includes(searchQuery.toLowerCase()))
-      )
-    : colorCategories[selectedCategory as keyof typeof colorCategories] || [];
+      (color) =>
+        color.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        (color.code && color.code.toLowerCase().includes(searchQuery.toLowerCase()))
+    )
+    : nerolacColors[selectedCategory] || [];
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="section-spacing">
+      <main className="section-spacing pt-24 pb-20">
         <div className="container-custom">
-          <div className="text-center mb-12">
-            <h1 className="text-4xl font-bold mb-4">Color Catalogue</h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Explore bhavan Alankar's extensive collection of 1500+ colors. Find the perfect shade for your walls from our premium color palette.
+          {/* Header Section */}
+          <div className="text-center mb-16 space-y-4">
+            <div className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-2 animate-fade-in-up">
+              Colour Catalogue
+            </div>
+            <h1 className="text-5xl md:text-6xl font-bold tracking-tight text-foreground mb-4 animate-fade-in-up" style={{ animationDelay: "0.1s" }}>
+              Paint Your Imagination
+            </h1>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
+              Explore our extensive palette of over 1500+ shades. Find the perfect color to bring your walls to life.
             </p>
           </div>
 
-          {/* Search */}
-          <div className="max-w-md mx-auto mb-8">
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-              <Input
-                type="text"
-                placeholder="Search 1500+ colors by name or code..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-10"
-              />
+          {/* Search Bar */}
+          <div className="max-w-xl mx-auto mb-16 relative z-10 animate-fade-in-up" style={{ animationDelay: "0.3s" }}>
+            <div className="relative group">
+              <div className="absolute -inset-1 bg-gradient-to-r from-primary via-purple-500 to-orange-500 rounded-lg blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
+              <div className="relative">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+                <Input
+                  type="text"
+                  placeholder="Search by color name or code (e.g., 'Wild Rose' or '2168')..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="pl-12 h-14 text-lg bg-card border-border/50 shadow-sm focus:ring-2 focus:ring-primary/20 transition-all font-light"
+                />
+                {searchQuery && (
+                  <button
+                    onClick={() => setSearchQuery("")}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground p-1"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
             </div>
             {searchQuery && (
-              <p className="text-sm text-muted-foreground mt-2 text-center">
-                Found {filteredColors.length} color{filteredColors.length !== 1 ? 's' : ''}
+              <p className="text-sm text-center mt-3 text-muted-foreground animate-fade-in">
+                Found {filteredColors.length} match{filteredColors.length !== 1 ? 'es' : ''}
               </p>
             )}
           </div>
 
-          {/* Color Categories - Matching nerolac.com structure */}
+          {/* Spectrum Navigation (Hidden if searching) */}
           {!searchQuery && (
-            <Tabs value={selectedCategory} onValueChange={setSelectedCategory} className="w-full">
-              <TabsList className="grid w-full max-w-4xl mx-auto grid-cols-4 sm:grid-cols-6 lg:grid-cols-9 mb-8 overflow-x-auto">
-                {Object.keys(colorCategories).map((category) => (
-                  <TabsTrigger key={category} value={category} className="text-xs sm:text-sm">
-                    {category}
-                  </TabsTrigger>
-                ))}
-              </TabsList>
+            <div className="mb-12 overflow-x-auto pb-6 animate-fade-in-up" style={{ animationDelay: "0.4s" }}>
+              <div className="flex justify-start md:justify-center min-w-max gap-4 px-4">
+                {Object.keys(nerolacColors).map((category) => {
+                  const style = CATEGORY_STYLES[category] || { color: "#ccc", label: category };
+                  const isSelected = selectedCategory === category;
 
-              {Object.keys(colorCategories).map((category) => (
-                <TabsContent key={category} value={category}>
-                  <div className="mb-4">
-                    <h2 className="text-2xl font-bold text-foreground mb-2">{category} Colors</h2>
-                    <p className="text-muted-foreground">
-                      Glimpse of shades available and Many more.
-                    </p>
-                  </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
-                    {colorCategories[category as keyof typeof colorCategories].map((color: any, index: number) => (
-                      <Card key={index} className="border-border hover-lift cursor-pointer group">
-                        <CardContent className="p-4">
-                          <div
-                            className="aspect-square rounded-lg mb-3 border-2 border-border group-hover:scale-105 transition-transform"
-                            style={{ backgroundColor: color.hex }}
-                          />
-                          <p className="font-semibold text-sm text-foreground mb-1">{color.name}</p>
-                          <p className="text-xs text-muted-foreground font-mono">{color.code}</p>
-                          <p className="text-xs text-muted-foreground mt-1">{color.hex}</p>
-                        </CardContent>
-                      </Card>
-                    ))}
-                  </div>
-                </TabsContent>
-              ))}
-            </Tabs>
-          )}
-
-          {/* Search Results */}
-          {searchQuery && (
-            <div>
-              <div className="mb-4">
-                <h2 className="text-2xl font-bold text-foreground mb-2">Search Results</h2>
-                <p className="text-muted-foreground">
-                  {filteredColors.length} color{filteredColors.length !== 1 ? 's' : ''} found
-                </p>
-              </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
-                {filteredColors.map((color: any, index: number) => (
-                  <Card key={index} className="border-border hover-lift cursor-pointer group card-transition hover:shadow-xl hover:border-primary/40">
-                    <CardContent className="p-4 group-hover:bg-muted/20 transition-colors duration-300">
+                  return (
+                    <button
+                      key={category}
+                      onClick={() => setSelectedCategory(category)}
+                      className={cn(
+                        "group flex flex-col items-center gap-3 transition-all duration-300",
+                        isSelected ? "scale-110" : "hover:scale-105 opacity-70 hover:opacity-100"
+                      )}
+                    >
                       <div
-                        className="aspect-square rounded-lg mb-3 border-2 border-border group-hover:scale-110 group-hover:shadow-lg transition-all duration-300"
-                        style={{ backgroundColor: color.hex }}
-                      />
-                      <p className="font-semibold text-sm text-foreground mb-1 group-hover:text-primary transition-colors duration-300">{color.name}</p>
-                      <p className="text-xs text-muted-foreground font-mono group-hover:text-foreground/80 transition-colors duration-300">{color.code}</p>
-                      <p className="text-xs text-muted-foreground mt-1 group-hover:text-foreground/80 transition-colors duration-300">{color.hex}</p>
-                    </CardContent>
-                  </Card>
-                ))}
+                        className={cn(
+                          "w-14 h-14 rounded-full shadow-md border-2 transition-all duration-300 relative overflow-hidden",
+                          isSelected ? "border-primary ring-4 ring-primary/10 shadow-xl" : "border-border"
+                        )}
+                        style={{ backgroundColor: style.color }}
+                      >
+                        {/* Shine effect */}
+                        <div className="absolute inset-0 bg-gradient-to-tr from-transparent to-white/30 opacity-0 group-hover:opacity-100 transition-opacity" />
+                      </div>
+                      <span className={cn(
+                        "text-sm font-medium transition-colors",
+                        isSelected ? "text-primary" : "text-muted-foreground"
+                      )}>
+                        {style.label}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           )}
 
-          {/* External Link to Nerolac Color Catalogue */}
-          <div className="mt-12 text-center">
-            <Card className="border-border bg-primary/5">
-              <CardContent className="p-6">
-                <h3 className="font-semibold text-foreground mb-2">Explore Full Nerolac Color Catalogue</h3>
-                <p className="text-sm text-muted-foreground mb-4">
-                  For the complete collection of 1500+ colors, visit Nerolac's official color catalogue
-                </p>
-                <a
-                  href="https://www.nerolac.com/colour-catalogue"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center px-6 py-3 bg-primary text-primary-foreground rounded-lg font-semibold hover:bg-primary/90 transition-colors"
-                >
-                  View Full Catalogue on Nerolac.com
-                  <ArrowRight className="ml-2 w-5 h-5" />
-                </a>
-              </CardContent>
-            </Card>
+          {/* Color Grid */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6 animate-fade-in-up" style={{ animationDelay: "0.5s" }}>
+            {filteredColors.map((color, index) => (
+              <Dialog key={`${color.code}-${index}`}>
+                <DialogTrigger asChild>
+                  <div
+                    onClick={() => setVisualizeColor(color)}
+                    className="group cursor-pointer bg-card rounded-xl overflow-hidden border border-border/50 hover:border-primary/50 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 ease-out"
+                  >
+                    {/* Color Swatch */}
+                    <div
+                      className="aspect-[4/3] w-full relative group-hover:scale-105 transition-transform duration-700"
+                      style={{ backgroundColor: color.hex }}
+                    >
+                      <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/10 backdrop-blur-[1px]">
+                        <span className="bg-white/90 text-foreground px-3 py-1.5 rounded-full text-xs font-semibold shadow-lg flex items-center gap-1.5 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                          <Paintbrush className="w-3 h-3" />
+                          Visualize
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Info */}
+                    <div className="p-4 bg-card group-hover:bg-muted/30 transition-colors">
+                      <div className="flex justify-between items-start mb-1">
+                        <h3 className="font-semibold text-foreground line-clamp-1" title={color.name}>
+                          {color.name}
+                        </h3>
+                      </div>
+                      <div className="flex justify-between items-center text-xs text-muted-foreground">
+                        <span className="font-mono bg-muted px-1.5 py-0.5 rounded">
+                          {color.code}
+                        </span>
+                        <span className="opacity-0 group-hover:opacity-100 transition-opacity flex items-center text-primary">
+                          Details <ArrowRight className="w-3 h-3 ml-1" />
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </DialogTrigger>
+
+                {/* Visualizer Modal */}
+                <DialogContent className="max-w-4xl p-0 overflow-hidden bg-background border-none shadow-2xl">
+                  <div className="grid md:grid-cols-3 h-full max-h-[90vh]">
+                    {/* Visualizer View */}
+                    <div className="md:col-span-2 relative bg-muted/20 min-h-[400px] flex items-center justify-center overflow-hidden">
+                      {/* Room Image - Using a placeholder living room */}
+                      <img
+                        src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=2158&auto=format&fit=crop"
+                        alt="Room Visualizer"
+                        className="absolute inset-0 w-full h-full object-cover grayscale opacity-90"
+                      />
+
+                      {/* Color Overlay */}
+                      <div
+                        className="absolute inset-0 mix-blend-multiply transition-colors duration-500"
+                        style={{ backgroundColor: color.hex }}
+                      />
+
+                      <div className="absolute bottom-6 left-6 right-6 flex justify-between items-end">
+                        <div className="bg-white/90 backdrop-blur-md px-4 py-2 rounded-lg shadow-lg">
+                          <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Visualizing</p>
+                          <p className="text-lg font-bold text-foreground">{color.name}</p>
+                        </div>
+                        <div className="bg-black/50 backdrop-blur-sm text-white px-3 py-1 rounded text-xs">
+                          Preview Mode
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Sidebar Details */}
+                    <div className="p-6 md:p-8 flex flex-col h-full bg-card">
+                      <div className="flex-1">
+                        <DialogHeader>
+                          <DialogTitle className="text-2xl font-bold mb-1">{color.name}</DialogTitle>
+                          <p className="text-muted-foreground text-sm font-mono mb-6">Code: {color.code}</p>
+                        </DialogHeader>
+
+                        <div className="space-y-6">
+                          <div className="space-y-2">
+                            <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Color Details</label>
+                            <div className="flex items-center gap-4 p-3 rounded-lg border border-border bg-muted/20">
+                              <div
+                                className="w-16 h-16 rounded-md shadow-inner border border-border/10"
+                                style={{ backgroundColor: color.hex }}
+                              />
+                              <div>
+                                <p className="font-medium text-foreground">Dominant Shade</p>
+                                <p className="text-sm text-muted-foreground">{color.category}</p>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Recommended Products</label>
+                            <div className="p-3 rounded-lg border border-border hover:border-primary/50 transition-colors cursor-pointer bg-card hover:shadow-sm">
+                              <p className="font-medium text-sm">Nerolac Impressions HD</p>
+                              <p className="text-xs text-muted-foreground">Luxury Interior Emulsion</p>
+                            </div>
+                            <div className="p-3 rounded-lg border border-border hover:border-primary/50 transition-colors cursor-pointer bg-card hover:shadow-sm">
+                              <p className="font-medium text-sm">Nerolac Excel Mica Marble</p>
+                              <p className="text-xs text-muted-foreground">Exterior Protection</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Buttons hidden as per request */}
+                      {/* <div className="mt-8 space-y-3">
+                        <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
+                          Add to My Palette
+                        </Button>
+                        <Button variant="outline" className="w-full border-primary/20 hover:bg-primary/5">
+                          Find a Dealer
+                        </Button>
+                      </div> */}
+                    </div>
+                  </div>
+                </DialogContent>
+              </Dialog>
+            ))}
           </div>
 
-          {/* CTA */}
-          <div className="mt-8 text-center">
-            <Card className="border-border bg-gradient-to-br from-primary/10 to-secondary/20">
-              <CardContent className="p-8">
-                <h2 className="text-2xl font-bold text-foreground mb-4">
-                  Can't Find Your Color?
+          {!filteredColors.length && (
+            <div className="text-center py-20 bg-muted/20 rounded-2xl border border-dashed border-border">
+              <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-muted mb-4">
+                <Search className="w-8 h-8 text-muted-foreground" />
+              </div>
+              <h3 className="text-lg font-semibold mb-1">No colors found</h3>
+              <p className="text-muted-foreground max-w-sm mx-auto">
+                We couldn't find any colors matching "{searchQuery}". Try searching for something else like "Blue" or "2400".
+              </p>
+              <Button
+                variant="link"
+                onClick={() => setSearchQuery("")}
+                className="mt-2 text-primary"
+              >
+                Clear Search
+              </Button>
+            </div>
+          )}
+
+          {/* Bottom CTA */}
+          <div className="mt-24 text-center animate-fade-in-up" style={{ animationDelay: "0.6s" }}>
+            <Card className="border-border bg-gradient-to-br from-gray-900 to-gray-800 text-white overflow-hidden relative">
+              {/* Decorative blobs */}
+              <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 rounded-full bg-primary/20 blur-3xl"></div>
+              <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-purple-500/20 blur-3xl"></div>
+
+              <CardContent className="p-10 relative z-10">
+                <h2 className="text-3xl font-bold mb-4">
+                  Still exploring?
                 </h2>
-                <p className="text-muted-foreground mb-6">
-                  Visit our showroom in Jamshedpur to explore our complete color catalogue with 1500+ shades.
+                <p className="text-gray-300 max-w-2xl mx-auto mb-8">
+                  Visit our official store to see these colors in person. Our experts can help you choose the perfect combination for your home.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <a
-                    href="tel:+917667825974"
-                    className="px-6 py-3 bg-primary text-primary-foreground rounded-lg font-semibold hover:bg-primary/90 transition-colors"
-                  >
-                    Call Us: 76678 25974
-                  </a>
-                  <a
-                    href="/contact"
-                    className="px-6 py-3 border-2 border-primary text-primary rounded-lg font-semibold hover:bg-primary/10 transition-colors"
-                  >
-                    Visit Showroom
-                  </a>
+                  <Button size="lg" className="bg-white text-gray-900 hover:bg-gray-100 border-none font-bold">
+                    Locate Store
+                  </Button>
+                  <Button size="lg" className="bg-white text-black hover:bg-gray-100 font-bold" asChild>
+                    <a href="tel:+917667825974">
+                      Contact an Expert
+                    </a>
+                  </Button>
                 </div>
               </CardContent>
             </Card>
